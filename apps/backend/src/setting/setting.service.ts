@@ -12,7 +12,6 @@ export class SettingService {
   ) {}
 
   async findByUserId(userId: number): Promise<Setting | null> {
-    console.log('setting serv');
     return this.settingRepository.findOne({
       where: { user: { id: userId } },
     });

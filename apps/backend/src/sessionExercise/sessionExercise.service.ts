@@ -10,6 +10,7 @@ import { SessionExercise } from './sessionExercise.entity';
 import { Session } from '../session/session.entity';
 import {
   CreateSessionExerciseDto,
+  CreateSessionWithOrderDto,
   EarlierSessionForInformation,
 } from './sessionExercise.type';
 import { SessionService } from '../session/session.service';
@@ -39,6 +40,7 @@ export class SessionExerciseService {
       select: {
         session: { id: true, name: true, startDate: true },
       },
+      order: { order: 'ASC' },
     });
 
     const sessionsFormattedWithEarlierSessionsData = sessionExercises.map(
@@ -85,7 +87,6 @@ export class SessionExerciseService {
         maxdate,
       );
 
-    console.log('earlierSessionWith Sets', earlierSessionWithSets.length);
     if (earlierSessionWithSets.length) {
       const exerciseId = sessionExercise.exercise.id;
       formattedEarlierSession = earlierSessionWithSets
@@ -102,7 +103,6 @@ export class SessionExerciseService {
         })
         .sort((a, b) => a.startDate.getTime() - b.startDate.getTime());
     }
-    console.log(formattedEarlierSession);
 
     return {
       ...sessionExercise,
@@ -115,14 +115,34 @@ export class SessionExerciseService {
     userId: User['id'],
   ) {
     console.log('--- createSession exercise', createSessionExerciseDto);
-    const sessionExercise = await this.sessionExerciseRepository.save(
-      createSessionExerciseDto,
-    );
+    const highestOrderSessionExercise =
+      await this.sessionExerciseRepository.findOne({
+        // relations: { session: true },
+        where: { session: { id: createSessionExerciseDto.session.id } },
+        order: { order: 'DESC' },
+      });
+
+    const highestOrder = highestOrderSessionExercise?.order
+      ? highestOrderSessionExercise?.order + 1
+      : 0;
+
+    const sessionExercise = await this.sessionExerciseRepository.save({
+      ...createSessionExerciseDto,
+      order: highestOrder,
+    });
     return this.findById(sessionExercise.id, userId);
   }
 
   async createMultiple(createSessionExerciseDto: CreateSessionExerciseDto[]) {
-    await this.sessionExerciseRepository.save(createSessionExerciseDto);
+    const sessionExercisesWithOrder: CreateSessionWithOrderDto[] =
+      createSessionExerciseDto.map((sessionExerciseDto, index) => ({
+        ...sessionExerciseDto,
+        order: index,
+      }));
+    console.log('---------');
+    console.log(sessionExercisesWithOrder);
+    console.log('---------');
+    await this.sessionExerciseRepository.save(sessionExercisesWithOrder);
   }
 
   async delete(id: SessionExercise['id']) {

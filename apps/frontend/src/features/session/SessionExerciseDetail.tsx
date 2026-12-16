@@ -326,7 +326,7 @@ export const SessionExerciseDetail: React.FC<ISessionExerciseDetail> = ({
                   index={index}
                   onDelete={() => onDeleteSet(index, field?.id)}
                   disabled={disabled}
-                  key={field?.id ?? 'newLine'}
+                  key={field?.id ?? `newLine-${index}`}
                 />
               ))
             ) : (

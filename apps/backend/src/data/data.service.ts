@@ -8,7 +8,6 @@ export class DataService {
   constructor(private sessionService: SessionService) {}
 
   async getForDashboard(userId: User['id']): Promise<GetForDashboardResponse> {
-    console.log('getForDashboard', userId);
     const lastTenDaysSessions =
       await this.sessionService.findLastTenDaysSessions(userId);
 

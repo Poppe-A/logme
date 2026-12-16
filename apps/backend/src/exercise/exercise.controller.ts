@@ -27,7 +27,6 @@ export class ExerciseController {
     @Param('id') id: Exercise['id'],
     @Param('sportId') sportId: Sport['id'],
   ): Promise<Sport[]> {
-    console.log('id, sportid', id, sportId);
     return this.exerciseService.update(sportId, id, updateExerciseDto);
   }
 }

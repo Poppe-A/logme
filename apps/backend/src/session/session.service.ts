@@ -48,7 +48,6 @@ export class SessionService {
     sessionExerciseExerciseId: SessionExercise['exercise']['id'],
     maxdate: Session['startDate'],
   ) {
-    console.log('--- findLastByUserAndSessionExerciseId');
     const sessions = await this.sessionRepository.find({
       where: {
         user: { id: userId },
@@ -62,10 +61,6 @@ export class SessionService {
       },
       take: 2,
     });
-    console.log(
-      '--- sessions',
-      sessions.map((session) => session),
-    );
 
     // Filtrer les sessions pour ne garder que celles où le sessionExercise concerné a des sets
     return sessions.filter((session) => {
@@ -84,7 +79,6 @@ export class SessionService {
     const currentDate = new Date();
     const dateSubTen = new Date(currentDate);
     dateSubTen.setDate(dateSubTen.getDate() - 10);
-    console.log('uuu', userId, dateSubTen);
     return this.sessionRepository.find({
       where: { user: { id: userId }, startDate: MoreThanOrEqual(dateSubTen) },
       order: { startDate: 'DESC' },
@@ -115,6 +109,7 @@ export class SessionService {
   }
 
   async create(createSessionDto: CreateSessionDto): Promise<Session['id']> {
+    console.log('--- create session');
     const { userId, sportId, name, startDate } = createSessionDto;
 
     const sessionToCreate = {
@@ -133,7 +128,7 @@ export class SessionService {
         session: { id: session.id },
         exercise: { id: exerciseId },
       }));
-      console.log(sessionExercisesToCreate);
+
       await this.sessionExerciseService.createMultiple(
         sessionExercisesToCreate,
       );

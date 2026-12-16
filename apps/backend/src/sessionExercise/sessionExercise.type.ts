@@ -11,6 +11,10 @@ export interface CreateSessionExerciseDto {
   };
 }
 
+export type CreateSessionWithOrderDto = CreateSessionExerciseDto & {
+  order: number;
+};
+
 export interface EarlierSessionForInformation {
   name: Session['name'];
   startDate: Session['startDate'];

@@ -18,6 +18,9 @@ export class SessionExercise {
   @PrimaryGeneratedColumn()
   id: number;
 
+  @Column({ type: 'int', nullable: false })
+  order: number;
+
   @ManyToOne(() => Session, (session) => session.sessionExercises, {
     onDelete: 'CASCADE',
   })

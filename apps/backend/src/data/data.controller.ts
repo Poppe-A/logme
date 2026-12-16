@@ -8,7 +8,6 @@ export class DataController {
 
   @Get('get-for-dashboard')
   getForDashboard(@Req() req: RequestWithMetadatas) {
-    console.log('zefez');
     return this.dataService.getForDashboard(req.user.userId);
   }
 }

@@ -38,6 +38,7 @@ export interface SessionExercise {
   exercise: Exercise;
   earlierSessionsWithSets?: EarlierSessionForInformation[];
   comment: string;
+  order: number;
 }
 
 export interface INewSessionFormData {

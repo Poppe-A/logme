@@ -18,7 +18,6 @@ export class SettingController {
     @Body() updateSettingDto: UpdateSettingDto,
     @Req() req: RequestWithMetadatas,
   ): Promise<Setting> {
-    console.log('settings contro');
     return this.settingService.update(req.user.userId, updateSettingDto);
   }
 }
