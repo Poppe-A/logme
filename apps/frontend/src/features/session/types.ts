@@ -58,6 +58,11 @@ export interface FormValue {
   sets: FormSet[];
 }
 
+export interface IReorderSessionExercise {
+  id: SessionExercise['id'];
+  order: SessionExercise['order'];
+}
+
 export interface ISetRow<TFieldValues extends FieldValues> {
   control: Control<TFieldValues>;
   index: number;
@@ -87,4 +92,9 @@ export interface CreateSessionExerciseDto {
 export interface DeleteSessionExerciseDto {
   sessionId: Session['id'];
   sessionExerciseId: SessionExercise['id'];
+}
+
+export interface ReorderSessionExerciseDto {
+  sessionId: Session['id'];
+  reorderedPartialSessionExercises: Array<Pick<SessionExercise, 'id'>>;
 }

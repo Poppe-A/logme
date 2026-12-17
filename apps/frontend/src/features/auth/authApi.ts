@@ -35,6 +35,14 @@ export const authApi = createApi({
       invalidatesTags: ['AuthUser'],
     }),
 
+    register: build.mutation<void, RegisterPayload>({
+      query: payload => ({
+        url: '/auth/register',
+        method: 'POST',
+        data: payload,
+      }),
+    }),
+
     logout: build.mutation<void, void>({
       query: () => ({
         url: '/auth/logout',
@@ -82,8 +90,16 @@ export type AuthenticatedUser = {
   lastname: string;
 };
 
+export type RegisterPayload = {
+  firstname: string;
+  lastname: string;
+  email: string;
+  password: string;
+};
+
 export const {
   useLoginMutation,
+  useRegisterMutation,
   useLogoutMutation,
   useGetAuthenticatedUserQuery,
   useRefreshTokenMutation,

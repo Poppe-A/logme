@@ -1158,6 +1158,61 @@
   dependencies:
     "@jridgewell/trace-mapping" "0.3.9"
 
+"@dnd-kit/abstract@^0.5.4":
+  version "0.5.4"
+  resolved "https://registry.yarnpkg.com/@dnd-kit/abstract/-/abstract-0.5.4.tgz#24505cfaf08964d4df768f38497b78332111f13e"
+  integrity sha512-5lrYqX/AI86jI2xoSdWET2fmGNkOpS7h59fRNSE8QxL4r1b0dFHkDpvgOZSY1hz66haBJHr/2QClWcGhdy8euA==
+  dependencies:
+    "@dnd-kit/geometry" "^0.5.4"
+    "@dnd-kit/state" "^0.5.4"
+    tslib "^2.6.2"
+
+"@dnd-kit/collision@^0.5.4":
+  version "0.5.4"
+  resolved "https://registry.yarnpkg.com/@dnd-kit/collision/-/collision-0.5.4.tgz#2b98cf5f2ad59bf62129b89f31c6fb6e990d4a8f"
+  integrity sha512-NTMdGhB80JYwqztebIOm1O6Yq1s2JPzK5dxFJDxh+A8Y4etgS4jFM5TUhW2m0bKCqwHdio6+143ngJ426fd++w==
+  dependencies:
+    "@dnd-kit/abstract" "^0.5.4"
+    "@dnd-kit/geometry" "^0.5.4"
+    tslib "^2.6.2"
+
+"@dnd-kit/dom@^0.5.4":
+  version "0.5.4"
+  resolved "https://registry.yarnpkg.com/@dnd-kit/dom/-/dom-0.5.4.tgz#22e1a9a0311ab76e89376ce226cc40dd4f81589d"
+  integrity sha512-bfEh8xIj205oI3ZOvBw2/v4ufJOr77dFLI3GbDZ4ldJLPVefmxQnCy4jiNmzFJr6Q7rYy7eLdls5L6Aub6VKPg==
+  dependencies:
+    "@dnd-kit/abstract" "^0.5.4"
+    "@dnd-kit/collision" "^0.5.4"
+    "@dnd-kit/geometry" "^0.5.4"
+    "@dnd-kit/state" "^0.5.4"
+    tslib "^2.6.2"
+
+"@dnd-kit/geometry@^0.5.4":
+  version "0.5.4"
+  resolved "https://registry.yarnpkg.com/@dnd-kit/geometry/-/geometry-0.5.4.tgz#31e8a10c5b92ce7d43afe326a975fe05ba276874"
+  integrity sha512-nGRKETydN5FdbgEDakMf0SpVf79bb5zECR/iLXd7D0D9kdJPs7rUe/XLqn6I8J1j3YneZkV2P9bhtQH6Ny+FZw==
+  dependencies:
+    "@dnd-kit/state" "^0.5.4"
+    tslib "^2.6.2"
+
+"@dnd-kit/react@^0.5.4":
+  version "0.5.4"
+  resolved "https://registry.yarnpkg.com/@dnd-kit/react/-/react-0.5.4.tgz#ca8c34d991ff35ed500a38ec0a8b12948c25a07d"
+  integrity sha512-0HtjmqZ7EHJTgO2658/+SXuaB+2eXHmD03g6MOcsSAEuXFpXfRD4kQRLcZDpd0b3bXYU2OZmuGCeeKglY95egg==
+  dependencies:
+    "@dnd-kit/abstract" "^0.5.4"
+    "@dnd-kit/dom" "^0.5.4"
+    "@dnd-kit/state" "^0.5.4"
+    tslib "^2.6.2"
+
+"@dnd-kit/state@^0.5.4":
+  version "0.5.4"
+  resolved "https://registry.yarnpkg.com/@dnd-kit/state/-/state-0.5.4.tgz#2a1c849dd0e521dcf17b5a2a4848f3f7e4c505cb"
+  integrity sha512-nf8A6NnJIj1rYnnpkkGIeRL2bZrXUE7qmqavUIjJekw7W2f1xc1ikKzzwppDD4CtEyPP76Z4RxEq9QgGfFMliA==
+  dependencies:
+    "@preact/signals-core" "^1.10.0"
+    tslib "^2.6.2"
+
 "@emotion/babel-plugin@^11.13.5":
   version "11.13.5"
   resolved "https://registry.npmjs.org/@emotion/babel-plugin/-/babel-plugin-11.13.5.tgz"
@@ -2309,6 +2364,11 @@
   version "2.11.8"
   resolved "https://registry.npmjs.org/@popperjs/core/-/core-2.11.8.tgz"
   integrity sha512-P1st0aksCrn9sGZhp8GMYwBnQsbvAWsZAX44oXNNvLHGqAOcoVxmjZiohstwQ7SqKnbR47akdNi+uleWD8+g6A==
+
+"@preact/signals-core@^1.10.0":
+  version "1.15.0"
+  resolved "https://registry.yarnpkg.com/@preact/signals-core/-/signals-core-1.15.0.tgz#d40f0290e3da41f53842db4432b6fb8d6c523906"
+  integrity sha512-iYhZ8rLdxFjzrBhQol4fKeSgYUJzjVEqeYeIJdT6EbcFSOpbMtA6org/SdJ2mBxVqvRJVdRD67SH+kKGpNTlMg==
 
 "@reduxjs/toolkit@^2.8.2":
   version "2.8.2"
@@ -8337,6 +8397,11 @@ react-is@^19.1.1:
   resolved "https://registry.npmjs.org/react-is/-/react-is-19.1.1.tgz"
   integrity sha512-tr41fA15Vn8p4X9ntI+yCyeGSf1TlYaY5vlTZfQmeLBrFo3psOPX6HhTDnFNL9uj3EhP0KAQ80cugCl4b4BERA==
 
+react-lite-youtube-embed@^3.7.0:
+  version "3.7.0"
+  resolved "https://registry.yarnpkg.com/react-lite-youtube-embed/-/react-lite-youtube-embed-3.7.0.tgz#fb23cab8ea67c3b048cb1d250578ab1f4e6cab9a"
+  integrity sha512-diu1ihZ0LUGWZPtuq2Xxx0G/DGtzBfmrlLp/wedh6zXn8/ScH3zhJGhzN5wEbQTK/mOKmgAP2n58e7q6Jlbv6w==
+
 react-redux@^9.2.0:
   version "9.2.0"
   resolved "https://registry.npmjs.org/react-redux/-/react-redux-9.2.0.tgz"
@@ -9591,6 +9656,11 @@ tslib@2.8.1, tslib@^2.1.0, tslib@^2.8.1:
   version "2.8.1"
   resolved "https://registry.npmjs.org/tslib/-/tslib-2.8.1.tgz"
   integrity sha512-oJFu94HQb+KVduSUQL7wnpmqnfmLsOA/nAh6b6EH0wCEoK0/mPeXU6c3wKDV83MkOuHPRHtSXKKU99IBazS/2w==
+
+tslib@^2.6.2:
+  version "2.9.1"
+  resolved "https://registry.yarnpkg.com/tslib/-/tslib-2.9.1.tgz#8986213ba2f17f38ba39a7c43d0e565a9134ff5f"
+  integrity sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA==
 
 type-check@^0.4.0, type-check@~0.4.0:
   version "0.4.0"

@@ -4,6 +4,7 @@ import {
   deleteSession,
   getSession,
   getSessionExercises,
+  reorderSessionExercises,
   selectSession,
   selectSessionExercises,
   selectSessionState,
@@ -38,6 +39,8 @@ import dayjs from 'dayjs';
 import { StyledTextField } from '../../components/form/FormTextField';
 import { FIELD_SIZE, FIELD_WIDTH_KEY } from '../../components/form/constants';
 import { shortLocale } from '../../utils/format';
+import { DragDropProvider } from '@dnd-kit/react';
+import { move } from '@dnd-kit/helpers';
 
 // const ExercisesContainer = styled(Container)`
 //   flex: 1 1 auto;
@@ -331,18 +334,37 @@ export const OngoingSession: React.FC = () => {
         {session
           ? displaySessionDateInfo(session.startDate, session.endDate)
           : null}
-        {session &&
-          sessionExercises?.map(sessionExercise => (
-            <SessionExerciseDetail
-              key={sessionExercise.id}
-              sessionExercise={sessionExercise}
-              sessionId={session.id}
-              onDisplayExerciseDetail={() =>
-                displayContentDrawer(sessionExercise.exercise)
-              }
-              disabled={session.isFinished}
-            />
-          ))}
+        <DragDropProvider
+          onDragEnd={event => {
+            if (session) {
+              const items = sessionExercises.map(sessionExercise => ({
+                id: sessionExercise.id,
+              }));
+              console.log('itelms', items);
+              const reorderedItems = move(items, event);
+              dispatch(
+                reorderSessionExercises({
+                  sessionId: session?.id,
+                  reorderedPartialSessionExercises: reorderedItems,
+                }),
+              );
+              console.log('moved', reorderedItems);
+            }
+          }}
+        >
+          {session &&
+            sessionExercises?.map(sessionExercise => (
+              <SessionExerciseDetail
+                key={sessionExercise.id}
+                sessionExercise={sessionExercise}
+                sessionId={session.id}
+                onDisplayExerciseDetail={() =>
+                  displayContentDrawer(sessionExercise.exercise)
+                }
+                disabled={session.isFinished}
+              />
+            ))}
+        </DragDropProvider>
         {!session?.isFinished && (
           <AddExerciseContainer>{displayAddExercise()}</AddExerciseContainer>
         )}

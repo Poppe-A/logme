@@ -9,6 +9,7 @@ import {
   TextField,
   Typography,
 } from '@mui/material';
+import DragIndicatorIcon from '@mui/icons-material/DragIndicator';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import type { FormSet, FormValue, Session, SessionExercise } from './types';
 import { useAppDispatch, useAppSelector } from '../../utils/store';
@@ -27,7 +28,7 @@ import {
 import type { Set, UpsertSetDto } from '../set/types';
 import { SetRow } from './SetRow';
 import { Check, Delete, InfoOutline, RepeatOne } from '@mui/icons-material';
-import { useEffect, useState, type MouseEvent } from 'react';
+import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { PreviousSessionResults } from './PreviousSessionResults';
 import { OutlinedIconButton } from '../../components/OutlinedIconButton';
 import { useTranslation } from 'react-i18next';
@@ -37,6 +38,7 @@ import {
 } from './sessionSlice';
 import { GenericModal } from '../../components/GenericModal';
 import { capitalizeFirstLetter } from '../../utils/format';
+import { useSortable } from '@dnd-kit/react/sortable';
 
 const SetsContainer = styled(Box)`
   display: flex;
@@ -140,6 +142,15 @@ export const SessionExerciseDetail: React.FC<ISessionExerciseDetail> = ({
   const [comment, setComment] = useState('');
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const dispatch = useAppDispatch();
+
+  const handleRef = useRef<HTMLButtonElement | null>(null);
+  const [element, setElement] = useState<Element | null>(null);
+  useSortable({
+    id: sessionExercise.id,
+    index: sessionExercise.order,
+    element,
+    handle: handleRef,
+  });
 
   const sets = useAppSelector(store =>
     selectSetsBySessionExerciseId(store, sessionExercise.id),
@@ -265,13 +276,16 @@ export const SessionExerciseDetail: React.FC<ISessionExerciseDetail> = ({
 
   // todo memoize selector
   return (
-    <StyledAccordion>
+    <StyledAccordion ref={setElement}>
       <AccordionSummary
         expandIcon={<ExpandMoreIcon />}
         aria-controls="panel1-content"
         id="panel1-header"
       >
         <AccordionSummaryContent>
+          <IconButton ref={handleRef}>
+            <DragIndicatorIcon />
+          </IconButton>
           <Typography variant="h4">
             {capitalizeFirstLetter(sessionExercise.exercise.name)}
           </Typography>

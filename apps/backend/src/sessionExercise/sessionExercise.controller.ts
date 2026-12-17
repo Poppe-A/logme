@@ -15,6 +15,7 @@ import { SessionExercise } from './sessionExercise.entity';
 import { RequestWithMetadatas } from '../auth/auth.types';
 import {
   CreateSessionExerciseDto,
+  ReorderSessionExerciseDto,
   UpsertCommentDto,
 } from './sessionExercise.type';
 
@@ -48,9 +49,24 @@ export class SessionExerciseController {
   async deleteSessionExercise(
     @Param('sessionExerciseId', ParseIntPipe)
     sessionExerciseId: SessionExercise['id'],
+    @Param('sessionId', ParseIntPipe) sessionId: Session['id'],
   ) {
     // todo guard
-    return this.sessionExerciseService.delete(sessionExerciseId);
+    return this.sessionExerciseService.delete(sessionId, sessionExerciseId);
+  }
+
+  @Patch('/reorder')
+  async reorderSessionExercise(
+    @Param('sessionId', ParseIntPipe) sessionId: Session['id'],
+    @Body() reorderSessionExerciseDto: ReorderSessionExerciseDto,
+    @Req() req: RequestWithMetadatas,
+  ) {
+    // todo guard
+    return this.sessionExerciseService.applyReordering(
+      sessionId,
+      reorderSessionExerciseDto.reorderedPartialSessionExercises,
+      +req.user.userId,
+    );
   }
 
   @Patch('/:sessionExerciseId/comment')

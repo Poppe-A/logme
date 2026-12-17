@@ -3,6 +3,7 @@ import type {
   CreateSessionDto,
   CreateSessionExerciseDto,
   DeleteSessionExerciseDto,
+  ReorderSessionExerciseDto,
   Session,
   SessionExercise,
   UpdateSessionDto,
@@ -206,6 +207,26 @@ export const deleteSessionExercise = createAsyncThunk<
   },
 );
 
+export const reorderSessionExercises = createAsyncThunk<
+  SessionExercise[],
+  ReorderSessionExerciseDto
+>(
+  'session/reorder-session-exercise',
+  async ({ sessionId, reorderedPartialSessionExercises }) => {
+    try {
+      const apiClient = getApiClient();
+      const sessionExercises = await apiClient.patch<SessionExercise[]>(
+        `/sessions/${sessionId}/session-exercises/reorder`,
+        { reorderedPartialSessionExercises },
+      );
+      return sessionExercises;
+    } catch (err: unknown) {
+      const error = err as AxiosError;
+      throw Error(error.message);
+    }
+  },
+);
+
 const sessionSlice = createSlice({
   name: 'session',
   initialState,
@@ -308,6 +329,16 @@ const sessionSlice = createSlice({
       .addCase(deleteSessionExercise.pending, state => {
         state.isLoading = true;
       })
+      .addCase(reorderSessionExercises.fulfilled, (state, action) => {
+        // state.isLoading = false;
+        state.sessionExercises = action.payload;
+      })
+      .addCase(reorderSessionExercises.rejected, state => {
+        state.sessionExercises = [...state.sessionExercises];
+        // state.isLoading = false;
+        // display error
+      })
+
       .addCase(deleteSession.fulfilled, (state, action) => {
         state.isLoading = false;
         state.sessions = state.sessions.filter(

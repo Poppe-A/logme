@@ -3,6 +3,7 @@ import {
   Card,
   CircularProgress,
   Container,
+  Link,
   TextField,
   Typography,
 } from '@mui/material';
@@ -10,6 +11,7 @@ import { useState, type FormEvent } from 'react';
 import { useLoginMutation } from './authApi';
 import styled from '@emotion/styled';
 import { useTranslation } from 'react-i18next';
+import { Link as RouterLink } from 'react-router-dom';
 
 const LoginPageContainer = styled(Container)`
   display: flex;
@@ -27,6 +29,7 @@ const FormContainer = styled('form')`
   display: flex;
   flex-direction: column;
   gap: 3rem;
+  margin-bottom: 1rem;
 `;
 
 export function LoginPage() {
@@ -62,7 +65,6 @@ export function LoginPage() {
             type="password"
             required
           />
-
           {isLoading ? (
             <CircularProgress />
           ) : (
@@ -72,6 +74,9 @@ export function LoginPage() {
           )}
           {Boolean(error) && <Typography>{t('auth.loginError')}</Typography>}
         </FormContainer>
+        <Link component={RouterLink} to="/signup">
+          {t('auth.signup')}
+        </Link>
       </FormCard>
     </LoginPageContainer>
   );

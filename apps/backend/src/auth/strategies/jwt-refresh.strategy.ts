@@ -10,8 +10,6 @@ export class JwtRefreshStrategy extends PassportStrategy(
   'jwt-refresh',
 ) {
   constructor(private readonly configService: ConfigService) {
-    console.log('constructor refresh strategy');
-
     const jwtSecret = configService.get<string>('REFRESH_JWT_SECRET', {
       infer: true,
     });
@@ -23,7 +21,6 @@ export class JwtRefreshStrategy extends PassportStrategy(
     }
     super({
       jwtFromRequest: (req: RequestWithMetadatas) => {
-        console.log('--refresh get token', req?.cookies);
         return req?.cookies?.refreshToken;
       },
       secretOrKey: jwtSecret,
@@ -32,11 +29,9 @@ export class JwtRefreshStrategy extends PassportStrategy(
   }
 
   validate(req: RequestWithMetadatas, payload: JwtPayload) {
-    console.log('--- refresh validate');
     // Vérification que refresh token correspond bien à utilisateur
     const refreshToken = req.cookies?.refreshToken;
     // console.log('Extracted refresh token:', refreshTokenExtractor(req));
-    console.log('refresh token', refreshToken);
     if (!refreshToken) {
       throw new UnauthorizedException('Missing refresh token');
     }

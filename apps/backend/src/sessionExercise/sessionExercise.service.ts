@@ -122,7 +122,7 @@ export class SessionExerciseService {
         order: { order: 'DESC' },
       });
 
-    const highestOrder = highestOrderSessionExercise?.order
+    const highestOrder = highestOrderSessionExercise
       ? highestOrderSessionExercise?.order + 1
       : 0;
 
@@ -145,8 +145,36 @@ export class SessionExerciseService {
     await this.sessionExerciseRepository.save(sessionExercisesWithOrder);
   }
 
-  async delete(id: SessionExercise['id']) {
+  async delete(sessionId: Session['id'], id: SessionExercise['id']) {
+    console.log('sess', sessionId);
     await this.sessionExerciseRepository.delete(id);
+
+    const sessionExercises: Array<Pick<SessionExercise, 'id'>> =
+      await this.sessionExerciseRepository.find({
+        where: { session: { id: sessionId } },
+        order: { order: 'ASC' },
+        select: { id: true },
+      });
+
+    return this.applyReordering(sessionId, sessionExercises);
+  }
+
+  async applyReordering(
+    sessionId: Session['id'],
+    reorderedPartialSessionExercises: Array<Pick<SessionExercise, 'id'>>,
+    userId?: User['id'],
+  ) {
+    console.log('aaa', reorderedPartialSessionExercises, sessionId);
+    const orderedSessionExercises = reorderedPartialSessionExercises.map(
+      (sessionExercise, index) => ({ id: sessionExercise.id, order: index }),
+    );
+    console.log('---- orderedSessionExercises', orderedSessionExercises);
+
+    await this.sessionExerciseRepository.save(orderedSessionExercises);
+
+    if (userId) {
+      return this.findAllBySessionId(sessionId, userId);
+    }
   }
 
   //   async edit(

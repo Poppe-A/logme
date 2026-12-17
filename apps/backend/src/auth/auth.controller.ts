@@ -55,7 +55,6 @@ export class AuthController {
     @Req() req: RequestWithMetadatas,
     @Res({ passthrough: true }) res: Response,
   ) {
-    console.log('refresh route');
     const { accessToken, user } = await this.authService.refreshTokens(
       res,
       req.user.userId,

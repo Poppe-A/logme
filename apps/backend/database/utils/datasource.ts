@@ -1,5 +1,10 @@
 import { DataSource, DataSourceOptions } from 'typeorm';
 import { join } from 'path';
+import { config } from 'dotenv';
+
+// La CLI TypeORM (migrations) ne passe pas par le ConfigModule de Nest :
+// on charge apps/backend/.env ici. Les variables déjà définies (ex. env_file Docker) restent prioritaires.
+config({ path: join(__dirname, '../../.env') });
 
 export const connectionSourceOptions: DataSourceOptions = {
   type: 'mysql',

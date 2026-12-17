@@ -16,8 +16,21 @@
   "auth": {
     "login": "Login",
     "email": "Email",
+    "createAccount": "Créer un compte",
     "password": "Mot de passe",
-    "loginError": "Erreur lors du login"
+    "loginError": "Erreur lors du login",
+    "signup": "Créer un compte",
+    "firstname": "Prénom",
+    "lastname": "Nom",
+    "confirmPassword": "Confirmer le mot de passe",
+    "signupError": "Erreur lors de la création du compte",
+    "alreadyHaveAccount": "Déjà un compte ? Se connecter",
+    "validation": {
+      "required": "Ce champ est obligatoire",
+      "invalidEmail": "Adresse email invalide",
+      "passwordMinLength": "Le mot de passe doit contenir au moins {{min}} caractères",
+      "passwordsMismatch": "Les mots de passe ne correspondent pas"
+    }
   },
   "menu": {
     "sports": "Sports",

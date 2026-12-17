@@ -1,5 +1,6 @@
 import { Route, Routes } from 'react-router-dom';
 import { LoginPage } from './features/auth/LoginPage';
+import { SignupPage } from './features/auth/SignupPage';
 import AuthGate from './features/auth/authGate';
 import { SportsPage } from './features/sport/SportPage';
 import { Dashboard } from './features/dashboard/Dashboard';
@@ -15,6 +16,8 @@ export const AppRouter = () => (
   <AuthGate>
     <Routes>
       <Route path="/login" element={<LoginPage />} />
+      <Route path="/signup" element={<SignupPage />} />
+
       <Route element={<MenuLayout />}>
         <Route path="/" element={<Dashboard />} />
         <Route path="/sports" element={<SportsPage />} />
