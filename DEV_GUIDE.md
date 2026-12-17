@@ -115,6 +115,20 @@ yarn front:dev
 
 ---
 
+## ✅ Hook pre-commit (tsc + ESLint)
+
+Avant chaque commit, `.githooks/pre-commit` vérifie les types (`tsc`) des apps modifiées et lance ESLint sur les fichiers `.ts`/`.tsx` indexés. Les outils tournent dans les conteneurs `logme-front` et `logme-back` : Node n'est pas nécessaire sur la machine hôte, mais les conteneurs doivent tourner.
+
+À activer une fois par clone :
+
+```bash
+git config core.hooksPath .githooks
+```
+
+En dernier recours, pour contourner le hook : `git commit --no-verify`.
+
+---
+
 ## 📋 Scripts Utiles
 
 ### Scripts racine (package.json)

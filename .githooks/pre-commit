@@ -1,0 +1,87 @@
+#!/bin/sh
+# Hook pre-commit : vérifie les types (tsc) et le lint (ESLint) avant chaque commit,
+# en exécutant les outils dans les conteneurs Docker (Node n'est pas requis sur la machine hôte).
+#
+# - tsc    : sur toute l'app concernée (une modif peut casser les types d'un autre fichier)
+# - ESLint : uniquement sur les fichiers .ts/.tsx indexés (les erreurs bloquent, pas les warnings)
+#
+# Activation (une fois par clone) : git config core.hooksPath .githooks
+# Contourner exceptionnellement    : git commit --no-verify
+
+# Les clients Git graphiques (VSCode…) ont parfois un PATH réduit
+PATH="$PATH:/usr/local/bin:/opt/homebrew/bin:$HOME/.docker/bin"
+
+FRONT_CONTAINER=logme-front
+BACK_CONTAINER=logme-back
+
+STAGED=$(git diff --cached --name-only --diff-filter=ACMR)
+[ -z "$STAGED" ] && exit 0
+
+has_staged() { printf '%s\n' "$STAGED" | grep -qE "$1"; }
+
+# Liste des fichiers indexés d'une app, relatifs à son dossier et entre quotes pour sh -c
+staged_lint_files() {
+  printf '%s\n' "$STAGED" | grep -E "^apps/$1/.*\.$2$" | sed "s#^apps/$1/##; s/.*/'&'/" | tr '\n' ' '
+}
+
+# Un changement de dépendances peut casser les types des deux apps
+DEPS_CHANGED=0
+has_staged '^(package\.json|yarn\.lock)$' && DEPS_CHANGED=1
+
+CHECK_FRONT=0
+CHECK_BACK=0
+{ has_staged '^apps/frontend/' || [ $DEPS_CHANGED -eq 1 ]; } && CHECK_FRONT=1
+{ has_staged '^apps/backend/' || [ $DEPS_CHANGED -eq 1 ]; } && CHECK_BACK=1
+
+[ $CHECK_FRONT -eq 0 ] && [ $CHECK_BACK -eq 0 ] && exit 0
+
+if ! command -v docker >/dev/null 2>&1; then
+  echo "✖ pre-commit : docker introuvable. Lance Docker Desktop, ou commit avec --no-verify."
+  exit 1
+fi
+
+require_container() {
+  if ! docker ps --format '{{.Names}}' | grep -qx "$1"; then
+    echo "✖ pre-commit : le conteneur $1 ne tourne pas (docker compose up -d), ou commit avec --no-verify."
+    exit 1
+  fi
+}
+
+FAILED=0
+
+run_check() {
+  label=$1
+  container=$2
+  cmd=$3
+  printf '▶ %s… ' "$label"
+  if output=$(docker exec "$container" sh -c "$cmd" 2>&1); then
+    echo "OK"
+  else
+    echo "ÉCHEC"
+    printf '%s\n\n' "$output"
+    FAILED=1
+  fi
+}
+
+if [ $CHECK_FRONT -eq 1 ]; then
+  require_container "$FRONT_CONTAINER"
+  run_check "frontend : tsc" "$FRONT_CONTAINER" "cd /app/apps/frontend && npx --no -- tsc -b"
+  FRONT_FILES=$(staged_lint_files frontend 'tsx?')
+  if [ -n "$FRONT_FILES" ]; then
+    run_check "frontend : eslint (fichiers indexés)" "$FRONT_CONTAINER" "cd /app/apps/frontend && npx --no -- eslint $FRONT_FILES"
+  fi
+fi
+
+if [ $CHECK_BACK -eq 1 ]; then
+  require_container "$BACK_CONTAINER"
+  run_check "backend : tsc" "$BACK_CONTAINER" "cd /app/apps/backend && npx --no -- tsc --noEmit -p tsconfig.json"
+  BACK_FILES=$(staged_lint_files backend 'ts')
+  if [ -n "$BACK_FILES" ]; then
+    run_check "backend : eslint (fichiers indexés)" "$BACK_CONTAINER" "cd /app/apps/backend && npx --no -- eslint $BACK_FILES"
+  fi
+fi
+
+if [ $FAILED -ne 0 ]; then
+  echo "✖ Commit bloqué : corrige les erreurs ci-dessus (ou git commit --no-verify en dernier recours)."
+  exit 1
+fi
