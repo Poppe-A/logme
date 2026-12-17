@@ -1195,6 +1195,14 @@
     "@dnd-kit/state" "^0.5.4"
     tslib "^2.6.2"
 
+"@dnd-kit/helpers@^0.5.4":
+  version "0.5.4"
+  resolved "https://registry.yarnpkg.com/@dnd-kit/helpers/-/helpers-0.5.4.tgz#7fdb9088c6e310ac403fc98d1fa5e1926f5c2ed6"
+  integrity sha512-0HSM7sb+rC5WQfNeob7i/p4KUguLV8hP2NHmP7/FI6BdJ4N4GUkiGP8BtMMFznAXnMyPmuSYXV33NMtLi01UEw==
+  dependencies:
+    "@dnd-kit/abstract" "^0.5.4"
+    tslib "^2.6.2"
+
 "@dnd-kit/react@^0.5.4":
   version "0.5.4"
   resolved "https://registry.yarnpkg.com/@dnd-kit/react/-/react-0.5.4.tgz#ca8c34d991ff35ed500a38ec0a8b12948c25a07d"

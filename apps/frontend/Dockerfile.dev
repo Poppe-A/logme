@@ -5,6 +5,7 @@ WORKDIR /app
 
 COPY package.json yarn.lock ./
 COPY apps/frontend/package.json ./apps/frontend/
+COPY apps/backend/package.json ./apps/backend/
 
 RUN yarn install --frozen-lockfile
 

@@ -40,8 +40,20 @@ README.md
 
 # Fichiers Docker (éviter la récursion)
 docker-compose*.yml
-Dockerfile*
+**/Dockerfile*
 
 # Scripts et configs non nécessaires pour le build
 scripts
 apache
+
+# Fichiers d'environnement (secrets) : ne jamais les embarquer dans une image
+# apps/frontend/.env.production est volontairement conservé (nécessaire au build Vite)
+**/.env
+**/.env.local
+**/.env.*.local
+
+# Tests backend
+apps/backend/test
+apps/backend/test.js
+**/*.spec.ts
+**/*.e2e-spec.ts
