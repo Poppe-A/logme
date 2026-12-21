@@ -7,7 +7,12 @@ const StyledExercisesLine = styled(Box)`
   gap: 1rem;
   margin-top: 0.5rem;
   width: 100%;
-  overflow-x: scroll;
+  /* auto : la barre n'apparaît que si les étiquettes débordent (scroll l'affichait toujours) */
+  overflow-x: auto;
+  padding-bottom: 4px;
+  /* Barre fine et discrète, aux couleurs du thème */
+  scrollbar-width: thin;
+  scrollbar-color: ${({ theme }) => theme.palette.divider} transparent;
 `;
 
 interface ExercisesLineProps {
