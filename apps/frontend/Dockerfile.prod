@@ -1,7 +1,10 @@
 # Dockerfile de production
 # À construire depuis la racine du monorepo (contexte = .) pour utiliser le yarn.lock unique
 # --- BUILDER
-FROM node:22.16.0-alpine3.22 AS builder
+FROM node:26.13.1-alpine3.24 AS builder
+
+# Yarn n'est plus fourni dans les images officielles Node >= 26
+RUN npm install -g yarn@1.22.22
 
 WORKDIR /app
 
