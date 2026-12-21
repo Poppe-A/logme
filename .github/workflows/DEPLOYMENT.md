@@ -53,83 +53,9 @@ sudo curl -L "https://github.com/docker/compose/releases/latest/download/docker-
 sudo chmod +x /usr/local/bin/docker-compose
 ```
 
-### 2. Structure des Répertoires
+### 2. Docker Compose, base de données et variables d'environnement
 
-Créez la structure suivante sur votre VPS :
-
-```bash
-sudo mkdir -p /opt/logme
-sudo mkdir -p /backups/logme
-sudo chown -R $USER:$USER /opt/logme /backups/logme
-```
-
-### 3. Configuration Docker Compose de Production
-
-Créez un fichier `docker-compose.prod.yml` sur votre VPS dans `/opt/logme` :
-
-```yaml
-services:
-  db:
-    image: mysql:8.2
-    container_name: logme-mysql
-    restart: unless-stopped
-    volumes:
-      - logme-db:/var/lib/mysql
-      - ./scripts/db/:/docker-entrypoint-initdb.d/:ro
-    environment:
-      - TZ=Europe/Paris
-      - MYSQL_DATABASE=logme
-      - MYSQL_USER=logme-user
-      - MYSQL_PASSWORD=${MYSQL_PASSWORD}
-      - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD}
-      - DEFAULT_AUTHENTICATION_PLUGIN=mysql_native_password
-    networks:
-      - logme_default
-
-  back:
-    image: logme-backend:latest
-    container_name: logme-back
-    restart: unless-stopped
-    ports:
-      - "3000:3000"
-    env_file:
-      - ./apps/backend/.env
-    depends_on:
-      - db
-    networks:
-      - logme_default
-
-  frontend:
-    image: logme-frontend:latest
-    container_name: logme-front
-    restart: unless-stopped
-    ports:
-      - "4173:4173"
-    networks:
-      - logme_default
-
-volumes:
-  logme-db:
-
-networks:
-  logme_default:
-    driver: bridge
-```
-
-### 4. Variables d'Environnement
-
-Créez le fichier `.env` pour le backend dans `/opt/logme/apps/backend/.env` :
-
-```env
-PORT=3000
-DB_HOST=db
-DB_PORT=3306
-DB_USERNAME=logme-user
-DB_PASSWORD=votre_mot_de_passe
-DB_DATABASE=logme
-JWT_SECRET=votre_jwt_secret
-# ... autres variables
-```
+Voir [DEPLOYMENT_VPS.md](../../DEPLOYMENT_VPS.md) : architecture (MySQL mutualisé dans la stack `infra`, réseau `shared-db`), fichiers de `deploy/vps/` et procédure de déploiement.
 
 ### 5. Permissions SSH
 
@@ -199,7 +125,7 @@ curl http://your-vps:3000/api/v1/health
 ### Les migrations échouent
 
 - Vérifiez que la base de données est accessible
-- Consultez les logs : `docker logs logme-mysql`
+- Consultez les logs : `docker logs mysql`
 - Vérifiez les permissions de la base de données
 
 ### Problèmes de connexion SSH

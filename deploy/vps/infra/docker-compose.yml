@@ -1,0 +1,45 @@
+# Stack « socle » du VPS : MySQL mutualisé entre les applications.
+# À déployer dans /home/antoine/infra (voir deploy/vps/README.md).
+#
+# Sécurité :
+#  - le port 3306 n'est publié QUE sur 127.0.0.1 du VPS → injoignable depuis Internet
+#    (Docker contourne UFW pour les ports publiés : c'est ce bind qui protège, pas le pare-feu) ;
+#    seul un tunnel SSH (ssh -L 33066:localhost:3306 …) permet d'y accéder depuis l'extérieur ;
+#  - root n'existe qu'en root@localhost : utilisable uniquement via `docker exec` ;
+#  - les applications passent par le réseau Docker « shared-db » (hôte : mysql, port 3306).
+name: infra
+
+services:
+  mysql:
+    image: mysql:8.4.11
+    container_name: mysql
+    restart: unless-stopped
+    mem_limit: 512m
+    environment:
+      TZ: Europe/Paris
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?MYSQL_ROOT_PASSWORD doit être défini dans .env}
+      MYSQL_ROOT_HOST: localhost
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./mysql/conf.d:/etc/mysql/conf.d:ro
+    ports:
+      # MYSQL_PUBLISH_PORT permet de démarrer sur un autre port pendant la migration
+      # (tant que le MySQL natif occupe encore 3306). Ne JAMAIS retirer « 127.0.0.1: ».
+      - '127.0.0.1:${MYSQL_PUBLISH_PORT:-3306}:3306'
+    networks:
+      shared-db:
+        aliases:
+          - mysql
+    healthcheck:
+      test: ['CMD-SHELL', 'mysqladmin ping -h localhost -uroot -p"$$MYSQL_ROOT_PASSWORD" --silent']
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+volumes:
+  mysql-data:
+
+networks:
+  shared-db:
+    name: shared-db

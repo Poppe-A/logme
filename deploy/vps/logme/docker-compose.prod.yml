@@ -1,0 +1,32 @@
+# Application LogMe en production — à déployer dans /home/antoine/logme.
+# Prérequis : la stack infra (MySQL mutualisé + réseau shared-db) tourne déjà.
+#
+# Les ports ne sont publiés que sur 127.0.0.1 : seul nginx (natif, HTTPS) y accède.
+name: logme
+
+services:
+  backend:
+    image: antoinepoppe/logme-backend:latest
+    restart: always
+    mem_limit: 512m
+    env_file:
+      - .env
+    environment:
+      # MySQL mutualisé, joint via le réseau Docker shared-db (prioritaire sur .env)
+      MYSQL_HOST: mysql
+      MYSQL_PORT: '3306'
+    ports:
+      - '127.0.0.1:3000:3000'
+    networks:
+      - shared-db
+
+  frontend:
+    image: antoinepoppe/logme-frontend:latest
+    restart: always
+    mem_limit: 256m
+    ports:
+      - '127.0.0.1:3001:80'
+
+networks:
+  shared-db:
+    external: true
