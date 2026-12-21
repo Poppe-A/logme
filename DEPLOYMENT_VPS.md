@@ -41,7 +41,7 @@ version: '3.8'
 
 services:
   db:
-    image: mysql:8.2
+    image: mysql:8.4.11
     container_name: logme-mysql-prod
     restart: unless-stopped
     environment:
@@ -50,7 +50,6 @@ services:
       - MYSQL_USER=${MYSQL_USER}
       - MYSQL_PASSWORD=${MYSQL_PASSWORD}
       - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD}
-      - DEFAULT_AUTHENTICATION_PLUGIN=mysql_native_password
     volumes:
       - logme-db-data:/var/lib/mysql
       - ./db/backups:/backups
