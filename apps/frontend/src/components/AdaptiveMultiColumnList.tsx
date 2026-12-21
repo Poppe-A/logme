@@ -128,7 +128,7 @@ export default function AdaptiveMultiColumnList({
         px: 2,
       }}
     >
-      <Grid container spacing={2} justifyContent="flex-start">
+      <Grid container spacing={2} sx={{ justifyContent: 'flex-start' }}>
         {items.map((item, index) => (
           <Grid
             key={index}
@@ -138,8 +138,7 @@ export default function AdaptiveMultiColumnList({
             // // md+ : dynamique (12, 6, 4) selon columns
             // md={12 / columns}
             size={{ xs: 12, sm: 12, md: 12 / columns }}
-            display="flex"
-            alignItems="start"
+            sx={{ display: 'flex', alignItems: 'start' }}
           >
             {/* <Paper
               ref={index === 0 ? firstItemRef : undefined}

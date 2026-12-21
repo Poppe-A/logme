@@ -27,7 +27,7 @@ import {
 } from 'react-hook-form';
 import type { Set, UpsertSetDto } from '../set/types';
 import { SetRow } from './SetRow';
-import { Check, Delete, InfoOutline, RepeatOne } from '@mui/icons-material';
+import { Check, Delete, InfoOutlined, RepeatOne } from '@mui/icons-material';
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { PreviousSessionResults } from './PreviousSessionResults';
 import { OutlinedIconButton } from '../../components/OutlinedIconButton';
@@ -290,7 +290,7 @@ export const SessionExerciseDetail: React.FC<ISessionExerciseDetail> = ({
             {capitalizeFirstLetter(sessionExercise.exercise.name)}
           </Typography>
           <Box component="span" onClick={displayExerciseDetails}>
-            <InfoOutline fontSize="medium" />
+            <InfoOutlined fontSize="medium" />
           </Box>
         </AccordionSummaryContent>
       </AccordionSummary>
