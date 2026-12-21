@@ -4,6 +4,9 @@
 #   15 3 * * * /home/antoine/infra/backup.sh >> /home/antoine/backups/mysql/backup.log 2>&1
 set -eu
 
+# Les dumps contiennent toute la base : fichiers créés lisibles uniquement par le propriétaire (600)
+umask 077
+
 CONTAINER=${MYSQL_CONTAINER:-mysql}
 BACKUP_DIR=${BACKUP_DIR:-$HOME/backups/mysql}
 RETENTION_DAYS=${RETENTION_DAYS:-14}
