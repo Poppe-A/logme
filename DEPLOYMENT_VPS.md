@@ -37,6 +37,9 @@ TablePlus : hôte `127.0.0.1`, port `33066`, utilisateur `logme_user` (pas d'opt
 ## Migration : MySQL natif 8.0 → conteneur MySQL 8.4
 
 État de départ : MySQL 8.0 installé sur Ubuntu (`systemctl mysql`), backend en `network_mode: host`.
+> ⚠️ **Ne rien pousser sur `main` pendant la migration** : le déploiement automatique redémarrerait le backend
+> (par exemple sur l'ancienne base pendant la bascule). Merger cette PR et attendre la fin de la CI **avant** de commencer.
+
 La migration passe par **dump + restauration** (pas de mise à niveau des fichiers sur place) : le MySQL natif reste intact pour un retour arrière.
 
 ### Étape 0 – Copier les fichiers (depuis le poste de dev, à la racine du repo)
@@ -137,15 +140,15 @@ Une fois la nouvelle installation validée (quelques semaines), supprimer `.env.
 
 ---
 
-## Mise à jour de LogMe
-Le workflow GitHub `deploy.yml` publie les images `latest` sur Docker Hub à chaque push sur `main`. Sur le VPS :
+## Mise à jour de LogMe (automatique)
+Chaque push sur `main` déclenche `.github/workflows/deploy.yml` : construction des images, push sur Docker Hub (`latest`), puis connexion SSH au VPS qui exécute :
 ```bash
-cd ~/logme
+cd logme
 docker compose -f docker-compose.prod.yml pull
-docker compose -f docker-compose.prod.yml up -d
-docker compose -f docker-compose.prod.yml logs -f backend
+docker compose -f docker-compose.prod.yml up -d --remove-orphans
 ```
-Les migrations TypeORM sont jouées au démarrage du backend (`start.sh`).
+- La CI utilise le `docker-compose.prod.yml` **présent sur le VPS** : une modification de `deploy/vps/` dans le repo doit être recopiée à la main sur le serveur.
+- Les migrations TypeORM sont jouées au démarrage du backend (`start.sh`).
 
 ## Ajouter une nouvelle application sur le VPS
 1. `~/infra/create-app-db.sh <base> <utilisateur>`
