@@ -1,4 +1,4 @@
-import { FormControlLabel, styled, Switch } from '@mui/material';
+import { Switch } from '@mui/material';
 import {
   Controller,
   type Control,
@@ -6,6 +6,7 @@ import {
   type Path,
 } from 'react-hook-form';
 import { type FieldWidth } from './types';
+import { StyledFormControlLabel } from './styled';
 
 interface IFormSwitch<T extends FieldValues> {
   label: string;
@@ -18,16 +19,6 @@ interface IFormSwitch<T extends FieldValues> {
   onBlur?: () => void;
   disabled?: boolean;
 }
-
-export const StyledFormControlLabel = styled(FormControlLabel)`
-  width: 100%;
-  display: flex;
-  justify-content: space-between;
-  margin: 0;
-  & .MuiFormControlLabel-label {
-    text-align: left;
-  }
-`;
 
 export function FormSwitch<T extends FieldValues>({
   control,

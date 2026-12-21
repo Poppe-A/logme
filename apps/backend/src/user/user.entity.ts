@@ -21,7 +21,8 @@ export class User {
   @Column({ type: 'varchar' })
   email: string;
 
-  @Column({ type: 'varchar' })
+  // Jamais chargé par défaut (relations, find…) : à demander explicitement (login)
+  @Column({ type: 'varchar', select: false })
   password: string;
 
   // @CreateDateColumn({ type: 'timestamp' })

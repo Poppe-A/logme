@@ -1,4 +1,3 @@
-import { styled, TextField } from '@mui/material';
 import {
   Controller,
   type Control,
@@ -6,23 +5,8 @@ import {
   type Path,
 } from 'react-hook-form';
 import { FIELD_TYPE, type FieldType, type FieldWidth } from './types';
-import { FIELD_WIDTH } from './constants';
+import { StyledTextField } from './styled';
 import type { ChangeEvent } from 'react';
-
-type StyledMobileProps = {
-  width?: FieldWidth;
-};
-
-export const StyledTextField = styled(TextField, {
-  shouldForwardProp: prop => prop !== 'width',
-})<StyledMobileProps>`
-  min-width: 4rem;
-  width: ${({ width }) => {
-    if (width) {
-      return FIELD_WIDTH[width];
-    }
-  }};
-`;
 
 interface IFormTextField<T extends FieldValues> {
   fieldType: FieldType;

@@ -29,7 +29,13 @@ export class UserService {
   findById(id: number, withPassword = false) {
     return this.userRepository.findOne({
       where: { id },
-      select: { password: withPassword },
+      select: {
+        password: withPassword,
+        id: true,
+        firstname: true,
+        lastname: true,
+        email: true,
+      },
     });
   }
 

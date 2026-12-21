@@ -8,8 +8,6 @@ import { Request } from 'express';
 @Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy, 'jwt') {
   constructor(private readonly configService: ConfigService) {
-    console.log('constructor strategy');
-
     const jwtSecret = configService.get<string>('ACCESS_JWT_SECRET', {
       infer: true,
     });

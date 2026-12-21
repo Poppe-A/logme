@@ -109,7 +109,6 @@ export class SessionService {
   }
 
   async create(createSessionDto: CreateSessionDto): Promise<Session['id']> {
-    console.log('--- create session');
     const { userId, sportId, name, startDate } = createSessionDto;
 
     const sessionToCreate = {

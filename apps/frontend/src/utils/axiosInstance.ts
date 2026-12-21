@@ -98,7 +98,9 @@ export class ApiClient {
           console.log('refresh error in apiClient', refreshError);
           // Le refresh a échoué, propager l'erreur
           // L'AuthGate gèrera la redirection
-          throw new Error('Session expirée. Veuillez vous reconnecter.');
+          throw new Error('Session expirée. Veuillez vous reconnecter.', {
+            cause: refreshError,
+          });
         }
       }
 

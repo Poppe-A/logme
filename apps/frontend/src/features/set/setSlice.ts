@@ -21,7 +21,7 @@ export const getAllSetsBySessionId = createAsyncThunk<Set[], Session['id']>(
       return response;
     } catch (err: unknown) {
       const error = err as AxiosError;
-      throw Error(error.message);
+      throw new Error(error.message, { cause: err });
     }
   },
 );
@@ -39,7 +39,7 @@ export const createSet = createAsyncThunk<Set, UpsertSetDto>(
       return response;
     } catch (err: unknown) {
       const error = err as AxiosError;
-      throw Error(error.message);
+      throw new Error(error.message, { cause: err });
     }
   },
 );
@@ -56,7 +56,7 @@ export const updateSet = createAsyncThunk<Set, UpsertSetDto>(
       return response;
     } catch (err: unknown) {
       const error = err as AxiosError;
-      throw Error(error.message);
+      throw new Error(error.message, { cause: err });
     }
   },
 );
@@ -72,7 +72,7 @@ export const deleteSet = createAsyncThunk<Set['id'], DeleteSetDto>(
       return response;
     } catch (err: unknown) {
       const error = err as AxiosError;
-      throw Error(error.message);
+      throw new Error(error.message, { cause: err });
     }
   },
 );

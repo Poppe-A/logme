@@ -1,5 +1,5 @@
 import { Box, Grid, useMediaQuery, useTheme } from '@mui/material';
-import { useEffect, useRef, useState, type JSX } from 'react';
+import { useEffect, useMemo, useRef, useState, type JSX } from 'react';
 
 interface IAdaptiveMultiColumnList {
   items: JSX.Element[];
@@ -32,7 +32,6 @@ export default function AdaptiveMultiColumnList({
 
   const [containerHeight, setContainerHeight] = useState(height);
   const [measuredItemHeight, setMeasuredItemHeight] = useState(itemMinHeight);
-  const [columns, setColumns] = useState(1);
 
   // --- Observe dynamiquement la hauteur disponible du conteneur ---
   useEffect(() => {
@@ -78,43 +77,23 @@ export default function AdaptiveMultiColumnList({
     return () => ro.disconnect();
   }, [items, itemMinHeight]);
 
-  // --- Calcule le nombre de colonnes souhaité selon l’overflow estimé ---
-  useEffect(() => {
-    // Cas bord
-    if (!items || items.length === 0) {
-      setColumns(1);
-      return;
+  // --- Nombre de colonnes dérivé de l’overflow estimé (pas besoin d’un état) ---
+  const columns = useMemo(() => {
+    // Cas bord, et mobile : toujours 1 colonne
+    if (!items || items.length === 0 || isMobile) {
+      return 1;
     }
 
     // Estimation simple : totalHeight ≈ heightMoyenItem * count
     // (Si tes items varient beaucoup en hauteur, voir variantes en bas)
     const totalHeight = measuredItemHeight * items.length;
 
-    if (isMobile) {
-      // Mobile : toujours 1 colonne
-      setColumns(1);
-      return;
-    }
-
     // Desktop : 1 -> 2 -> 3 colonnes max
-    let cols = 1;
-
-    if (totalHeight > containerHeight) {
-      cols = 2;
-      if (totalHeight / 2 > containerHeight) {
-        cols = Math.min(3, maxDesktopCols);
-      }
+    if (totalHeight <= containerHeight) {
+      return 1;
     }
-
-    setColumns(cols);
-  }, [
-    isMobile,
-    items,
-    items.length,
-    measuredItemHeight,
-    containerHeight,
-    maxDesktopCols,
-  ]);
+    return totalHeight / 2 > containerHeight ? Math.min(3, maxDesktopCols) : 2;
+  }, [isMobile, items, measuredItemHeight, containerHeight, maxDesktopCols]);
 
   return (
     <Box

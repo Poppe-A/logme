@@ -114,7 +114,6 @@ export class SessionExerciseService {
     createSessionExerciseDto: CreateSessionExerciseDto,
     userId: User['id'],
   ) {
-    console.log('--- createSession exercise', createSessionExerciseDto);
     const highestOrderSessionExercise =
       await this.sessionExerciseRepository.findOne({
         // relations: { session: true },
@@ -139,14 +138,10 @@ export class SessionExerciseService {
         ...sessionExerciseDto,
         order: index,
       }));
-    console.log('---------');
-    console.log(sessionExercisesWithOrder);
-    console.log('---------');
     await this.sessionExerciseRepository.save(sessionExercisesWithOrder);
   }
 
   async delete(sessionId: Session['id'], id: SessionExercise['id']) {
-    console.log('sess', sessionId);
     await this.sessionExerciseRepository.delete(id);
 
     const sessionExercises: Array<Pick<SessionExercise, 'id'>> =
@@ -164,11 +159,9 @@ export class SessionExerciseService {
     reorderedPartialSessionExercises: Array<Pick<SessionExercise, 'id'>>,
     userId?: User['id'],
   ) {
-    console.log('aaa', reorderedPartialSessionExercises, sessionId);
     const orderedSessionExercises = reorderedPartialSessionExercises.map(
       (sessionExercise, index) => ({ id: sessionExercise.id, order: index }),
     );
-    console.log('---- orderedSessionExercises', orderedSessionExercises);
 
     await this.sessionExerciseRepository.save(orderedSessionExercises);
 

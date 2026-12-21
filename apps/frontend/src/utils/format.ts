@@ -34,10 +34,10 @@ export const shortLocale = {
 // (?:youtube(?:-nocookie)?\.com/(?:[^/]+/.+/|(?:v|e(?:mbed)?)/|.*[?&]v=)|youtu\.be/)([^"&?/\s]{11})
 
 export const getVideoIdFromYoutubeUrl = (url: string) => {
-  const regexp: RegExp = new RegExp(
-    '(?:youtube(?:-nocookie)?\.com/(?:[^/]+/.+/|(?:v|e(?:mbed)?)/|.*[?&]v=)|youtu\.be/)([^"&?/\s]{11})',
-    'i',
-  );
+  // Regex littérale : dans une chaîne, '\.' et '\s' perdaient leur antislash
+  // ('.' = n'importe quel caractère, 's' = la lettre s → IDs contenant un « s » rejetés).
+  const regexp =
+    /(?:youtube(?:-nocookie)?\.com\/(?:[^/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?/\s]{11})/i;
 
   const matches = url.match(regexp);
   if (matches?.length) {

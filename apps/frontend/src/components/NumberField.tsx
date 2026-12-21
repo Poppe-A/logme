@@ -1,6 +1,6 @@
-import { useEffect, useState, type ChangeEvent } from 'react';
+import { useState, type ChangeEvent } from 'react';
 import type { NumberType } from './types';
-import { StyledTextField } from './form/FormTextField';
+import { StyledTextField } from './form/styled';
 import type { FieldSize, FieldWidth } from './form/types';
 import { FIELD_SIZE } from './form/constants';
 import { removeLastsNullDecimals } from '../utils/format';
@@ -16,6 +16,37 @@ interface INumberFieldProps {
   disabled?: boolean;
 }
 
+const formatAmountNumberToDisplay = (
+  value: number,
+  numberOfDecimals: number,
+) => {
+  const formattedValue = value
+    .toFixed(numberOfDecimals)
+    .replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+
+  return removeLastsNullDecimals(formattedValue);
+};
+
+const formatDisplayedValue = (
+  valueToProcess: string | number,
+  numberType: NumberType,
+  numberOfDecimals: number,
+) => {
+  let formattedValue = valueToProcess;
+
+  if (valueToProcess) {
+    formattedValue = valueToProcess.toString();
+    if (numberType === 'amount') {
+      formattedValue = formatAmountNumberToDisplay(
+        parseFloat(formattedValue),
+        numberOfDecimals,
+      );
+    }
+  }
+
+  return formattedValue;
+};
+
 export const NumberField: React.FC<INumberFieldProps> = ({
   value,
   onFieldChange,
@@ -26,7 +57,15 @@ export const NumberField: React.FC<INumberFieldProps> = ({
   width,
   disabled,
 }) => {
-  const [valueToDisplay, setValueToDisplay] = useState<string>('');
+  // Valeur initiale calculée une seule fois au montage (remplace l'ancien useEffect)
+  const [valueToDisplay, setValueToDisplay] = useState<string>(
+    () =>
+      formatDisplayedValue(
+        value as string | number,
+        numberType,
+        numberOfDecimals,
+      )?.toString() ?? '',
+  );
 
   const formatValue = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
@@ -44,7 +83,7 @@ export const NumberField: React.FC<INumberFieldProps> = ({
       (numberOfDecimals > 0 && lastTyped === '.') ||
       (numberOfDecimals > 0 && lastTyped === ',')
         ? e.target.value
-        : (valueToFormat = e.target.value.slice(0, e.target.value.length - 1));
+        : e.target.value.slice(0, e.target.value.length - 1);
 
     valueToFormat = valueToFormat.replace(',', '.');
     valueToFormat = valueToFormat.replace(/[^0-9.]/g, '');
@@ -69,41 +108,6 @@ export const NumberField: React.FC<INumberFieldProps> = ({
     }
     return decimal.join('.');
   };
-
-  const formatDisplayedValue = (valueToProcess: string | number) => {
-    let formattedValue = valueToProcess;
-
-    if (valueToProcess) {
-      formattedValue = valueToProcess.toString();
-      if (numberType === 'amount') {
-        formattedValue = parseFloat(formattedValue);
-        formattedValue = formatAmountNumberToDisplay(
-          formattedValue,
-          numberOfDecimals,
-        );
-      }
-    }
-
-    return formattedValue;
-  };
-
-  const formatAmountNumberToDisplay = (
-    value: number,
-    numberOfDecimals: number,
-  ) => {
-    const formattedValue = value
-      .toFixed(numberOfDecimals)
-      .replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-
-    return removeLastsNullDecimals(formattedValue);
-  };
-
-  useEffect(() => {
-    if (valueToDisplay === '') {
-      const displayableValue = formatDisplayedValue(value as string | number);
-      setValueToDisplay(displayableValue?.toString() ?? '');
-    }
-  }, []);
 
   return (
     <StyledTextField

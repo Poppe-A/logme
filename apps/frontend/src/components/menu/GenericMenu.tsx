@@ -6,7 +6,6 @@ export interface MenuItem {
 }
 
 interface IGenericMenu {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   menuItems: MenuItem[];
   id: string;
   anchor: HTMLElement | null;

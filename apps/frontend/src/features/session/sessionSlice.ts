@@ -44,7 +44,7 @@ export const createSessionWithExercises = createAsyncThunk<
     return response;
   } catch (err: unknown) {
     const error = err as AxiosError;
-    throw Error(error.message);
+    throw new Error(error.message, { cause: err });
   }
 });
 
@@ -59,7 +59,7 @@ export const getCurrentSession = createAsyncThunk<Session, void>(
       return response;
     } catch (err: unknown) {
       const error = err as AxiosError;
-      throw Error(error.message);
+      throw new Error(error.message, { cause: err });
     }
   },
 );
@@ -74,7 +74,7 @@ export const getAllSession = createAsyncThunk<Session[], void>(
       return response;
     } catch (err: unknown) {
       const error = err as AxiosError;
-      throw Error(error.message);
+      throw new Error(error.message, { cause: err });
     }
   },
 );
@@ -89,7 +89,7 @@ export const getSession = createAsyncThunk<Session, Session['id']>(
       return response;
     } catch (err: unknown) {
       const error = err as AxiosError;
-      throw Error(error.message);
+      throw new Error(error.message, { cause: err });
     }
   },
 );
@@ -109,7 +109,7 @@ export const updateSession = createAsyncThunk<Session, UpdateSessionDto>(
       return response;
     } catch (err: unknown) {
       const error = err as AxiosError;
-      throw Error(error.message);
+      throw new Error(error.message, { cause: err });
     }
   },
 );
@@ -124,7 +124,7 @@ export const deleteSession = createAsyncThunk<Session['id'], Session['id']>(
       return sessionId;
     } catch (err: unknown) {
       const error = err as AxiosError;
-      throw Error(error.message);
+      throw new Error(error.message, { cause: err });
     }
   },
 );
@@ -142,7 +142,7 @@ export const getSessionExercises = createAsyncThunk<
     return response;
   } catch (err: unknown) {
     const error = err as AxiosError;
-    throw Error(error.message);
+    throw new Error(error.message, { cause: err });
   }
 });
 
@@ -163,7 +163,7 @@ export const createSessionExercise = createAsyncThunk<
     return response;
   } catch (err: unknown) {
     const error = err as AxiosError;
-    throw Error(error.message);
+    throw new Error(error.message, { cause: err });
   }
 });
 
@@ -183,7 +183,7 @@ export const updateSessionExerciseComment = createAsyncThunk<
       return response;
     } catch (err: unknown) {
       const error = err as AxiosError;
-      throw Error(error.message);
+      throw new Error(error.message, { cause: err });
     }
   },
 );
@@ -202,7 +202,7 @@ export const deleteSessionExercise = createAsyncThunk<
       return sessionExerciseId;
     } catch (err: unknown) {
       const error = err as AxiosError;
-      throw Error(error.message);
+      throw new Error(error.message, { cause: err });
     }
   },
 );
@@ -222,7 +222,7 @@ export const reorderSessionExercises = createAsyncThunk<
       return sessionExercises;
     } catch (err: unknown) {
       const error = err as AxiosError;
-      throw Error(error.message);
+      throw new Error(error.message, { cause: err });
     }
   },
 );
