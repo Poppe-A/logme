@@ -147,7 +147,8 @@ cd logme
 docker compose -f docker-compose.prod.yml pull
 docker compose -f docker-compose.prod.yml up -d --remove-orphans
 ```
-- La CI utilise le `docker-compose.prod.yml` **présent sur le VPS** : une modification de `deploy/vps/` dans le repo doit être recopiée à la main sur le serveur.
+- Avant le `pull`, la CI recopie `deploy/vps/logme` → `~/logme` et `deploy/vps/infra` → `~/infra` (les `.env` ne sont jamais écrasés : ils ne sont pas dans le repo). Le compose utilisé est donc toujours celui de `main`.
+- Les changements de la stack **infra** (MySQL) sont copiés mais **pas appliqués** : redémarrer MySQL reste manuel (`cd ~/infra && docker compose up -d`).
 - Les migrations TypeORM sont jouées au démarrage du backend (`start.sh`).
 
 ## Ajouter une nouvelle application sur le VPS

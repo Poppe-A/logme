@@ -93,6 +93,26 @@ jobs:
     runs-on: ubuntu-latest
     needs: [build-and-push-backend, build-and-push-frontend]
     steps:
+      - name: Checkout deployment files
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: deploy/vps
+
+      # Recopie deploy/vps/{logme,infra} dans ~/logme et ~/infra (les .env, absents du repo, ne sont pas touchés).
+      # Les changements de la stack infra (MySQL) ne sont PAS appliqués automatiquement :
+      # un redémarrage de MySQL reste une opération manuelle (cd ~/infra && docker compose up -d).
+      - name: Copy deployment files
+        uses: appleboy/scp-action@v1.0.0
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USERNAME }}
+          key: ${{ secrets.SSH_KEY }}
+          port: 22
+          source: deploy/vps/logme,deploy/vps/infra
+          target: .
+          strip_components: 2
+          overwrite: true
+
       - name: Deploy via SSH
         uses: appleboy/ssh-action@v1.0.3
         with:

@@ -36,7 +36,7 @@ import { GenericMenu, type MenuItem } from '../../components/menu/GenericMenu';
 import { GenericModal } from '../../components/GenericModal';
 import { GenericDatePicker } from '../../components/GenericDatePicker';
 import dayjs from 'dayjs';
-import { StyledTextField } from '../../components/form/FormTextField';
+import { StyledTextField } from '../../components/form/styled';
 import { FIELD_SIZE, FIELD_WIDTH_KEY } from '../../components/form/constants';
 import { shortLocale } from '../../utils/format';
 import { DragDropProvider } from '@dnd-kit/react';
@@ -106,6 +106,15 @@ export const OngoingSession: React.FC = () => {
   const [sessionName, setSessionName] = useState<Session['name']>(
     session?.name ?? '',
   );
+  // Resynchronise le nom affiché quand la séance chargée change
+  // (ajustement pendant le rendu, recommandé par React plutôt qu'un useEffect)
+  const [syncedSession, setSyncedSession] = useState(session);
+  if (session !== syncedSession) {
+    setSyncedSession(session);
+    if (session) {
+      setSessionName(session.name);
+    }
+  }
   const [isEditSessionName, setIsEditSessionName] = useState(false);
   const [isAddingExercise, setIsAddingExercise] = useState(false);
   const [isContentDrawerOpen, setIsContentDrawerOpen] = useState(false);
@@ -132,7 +141,7 @@ export const OngoingSession: React.FC = () => {
         action: () => setIsDeleteSessionModalOpen(true),
       },
     ],
-    [],
+    [t],
   );
 
   const displayContentDrawer = (exercise: Exercise | null) => {
@@ -306,12 +315,6 @@ export const OngoingSession: React.FC = () => {
       dispatch(getAllSetsBySessionId(+sessionId));
     }
   }, [sessionId, dispatch]);
-
-  useEffect(() => {
-    if (session) {
-      setSessionName(session.name);
-    }
-  }, [session, dispatch]);
 
   useEffect(() => {
     if (sessionSliceState === SliceState.FINISHED && !session) {

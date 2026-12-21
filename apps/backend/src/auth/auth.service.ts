@@ -30,10 +30,18 @@ export class AuthService {
 
     const hashedPassword = await bcrypt.hash(registerUserDto.password, 10);
 
-    return this.userService.create({
+    const user = await this.userService.create({
       ...registerUserDto,
       password: hashedPassword,
     });
+
+    // Ne jamais renvoyer le hash du mot de passe
+    return {
+      id: user.id,
+      firstname: user.firstname,
+      lastname: user.lastname,
+      email: user.email,
+    };
   }
 
   async login(
@@ -41,9 +49,7 @@ export class AuthService {
     password: User['password'],
     response: Response,
   ) {
-    console.log('--- login method');
     const user = await this.userService.findByEmail(email, true);
-    console.log('--- user ', user);
     if (!user) {
       throw new UnauthorizedException('Invalid credentials');
     }
@@ -106,8 +112,7 @@ export class AuthService {
   validateJwt(token: string): any {
     try {
       return this.jwtService.verify(token);
-    } catch (e) {
-      console.log('--- validate token err', e);
+    } catch {
       return null;
     }
   }

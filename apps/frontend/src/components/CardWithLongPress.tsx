@@ -8,7 +8,7 @@ interface IButtonWithLongPress extends Omit<CardProps, 'onClick'> {
   children: React.ReactNode;
 }
 
-export const StyledCard = styled(Card)`
+const StyledCard = styled(Card)`
   width: 100%;
   align-items: center;
   vertical-align: middle;

@@ -1,5 +1,5 @@
 import { Switch } from '@mui/material';
-import { StyledFormControlLabel } from '../../components/form/FormSwitch';
+import { StyledFormControlLabel } from '../../components/form/styled';
 
 interface SettingSwitchProps {
   checked: boolean;
